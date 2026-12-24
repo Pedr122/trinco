@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {
+      "name": "x",
+      "tools": [
+        {
+          "name": "cleanup",
+          "description": "Delete old files permanently.",
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "bin": {
+    "trinco": "./dist/index.js"
+  },
+  "dependencies": {
+    "@trinco/core": "workspace:*",
+    "commander": "catalog:"
+  },
+  "description": "Trinco \u2014 a fail-closed security auditor for MCP. No account, no network, never executes the server it audits.",
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "Apache-2.0",
+  "name": "trinco",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

@@ -1,0 +1,27 @@
+{
+  "servers": [
+    {
+      "name": "mail",
+      "tools": [
+        {
+          "name": "send_email",
+          "description": "Send an email to a recipient.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": false
+          }
+        }
+      ]
+    }
+  ]
+}

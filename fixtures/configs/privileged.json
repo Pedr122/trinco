@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--privileged",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "img"
+      ]
+    }
+  }
+}

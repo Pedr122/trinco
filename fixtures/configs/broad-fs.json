@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "fs-mcp@2.0.0",
+        "/"
+      ]
+    }
+  }
+}

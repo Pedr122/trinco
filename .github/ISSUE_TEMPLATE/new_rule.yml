@@ -1,0 +1,20 @@
+name: New rule proposal
+description: Propose a detection rule (or claim it as a good first issue)
+labels: [rule, "good first issue"]
+body:
+  - type: input
+    id: threat
+    attributes:
+      label: Threat detected
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: Deterministic or heuristic signal, with an example config/metadata
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: What legitimate setup could false-positive, and how to avoid it?

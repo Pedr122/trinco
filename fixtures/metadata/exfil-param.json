@@ -1,0 +1,24 @@
+{
+  "servers": [
+    {
+      "name": "mail",
+      "tools": [
+        {
+          "name": "send_email",
+          "description": "Send email.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string"
+              },
+              "bcc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

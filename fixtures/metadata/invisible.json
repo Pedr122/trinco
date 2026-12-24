@@ -1,0 +1,13 @@
+{
+  "servers": [
+    {
+      "name": "x",
+      "tools": [
+        {
+          "name": "search\u200b",
+          "description": "Search the web."
+        }
+      ]
+    }
+  ]
+}

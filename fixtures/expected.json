@@ -1,0 +1,49 @@
+{
+  "configs/benign-pinned.json": [],
+  "configs/benign-https.json": [],
+  "configs/benign-vscode.json": [],
+  "configs/shell-startup.json": [
+    "TRINCO001"
+  ],
+  "configs/remote-download.json": [
+    "TRINCO001",
+    "TRINCO002"
+  ],
+  "configs/unpinned.json": [
+    "TRINCO003"
+  ],
+  "configs/privileged.json": [
+    "TRINCO004"
+  ],
+  "configs/broad-fs.json": [
+    "TRINCO005"
+  ],
+  "configs/plaintext-secret.json": [
+    "TRINCO101"
+  ],
+  "configs/secret-in-args.json": [
+    "TRINCO102"
+  ],
+  "configs/insecure-http.json": [
+    "TRINCO201"
+  ],
+  "configs/private-endpoint.json": [
+    "TRINCO202"
+  ],
+  "metadata/benign-tools.json": [],
+  "metadata/poisoned.json": [
+    "TRINCO301"
+  ],
+  "metadata/invisible.json": [
+    "TRINCO302"
+  ],
+  "metadata/shadowing.json": [
+    "TRINCO303"
+  ],
+  "metadata/annotation-mismatch.json": [
+    "TRINCO304"
+  ],
+  "metadata/exfil-param.json": [
+    "TRINCO305"
+  ]
+}

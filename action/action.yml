@@ -1,0 +1,57 @@
+name: "Trinco MCP audit"
+description: "Audit MCP configs with Trinco: no account, no network, never executes the audited server. Optionally verify a lockfile and emit SARIF."
+author: "Pedr122"
+inputs:
+  config:
+    description: "Path to the MCP config JSON"
+    required: true
+  snapshot:
+    description: "Optional metadata snapshot JSON with tools/prompts/resources"
+    required: false
+    default: ""
+  lockfile:
+    description: "Optional trinco.lock.json to verify drift against"
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail at or above this severity: critical|high|medium|low|info"
+    required: false
+    default: "high"
+  sarif-file:
+    description: "If set, also write a SARIF report to this path"
+    required: false
+    default: ""
+  version:
+    description: "Trinco npm version to run"
+    required: false
+    default: "latest"
+runs:
+  using: "composite"
+  steps:
+    - name: Run Trinco scan
+      shell: bash
+      env:
+        TRINCO_CONFIG: ${{ inputs.config }}
+        TRINCO_SNAPSHOT: ${{ inputs.snapshot }}
+        TRINCO_LOCKFILE: ${{ inputs.lockfile }}
+        TRINCO_FAIL_ON: ${{ inputs.fail-on }}
+        TRINCO_SARIF: ${{ inputs.sarif-file }}
+        TRINCO_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        args=(scan "$TRINCO_CONFIG" --fail-on "$TRINCO_FAIL_ON")
+        if [ -n "$TRINCO_SNAPSHOT" ]; then args+=(--snapshot "$TRINCO_SNAPSHOT"); fi
+        npx --yes "trinco@$TRINCO_VERSION" "${args[@]}"
+        if [ -n "$TRINCO_SARIF" ]; then
+          sarif_args=(scan "$TRINCO_CONFIG" --format sarif --fail-on info)
+          if [ -n "$TRINCO_SNAPSHOT" ]; then sarif_args+=(--snapshot "$TRINCO_SNAPSHOT"); fi
+          npx --yes "trinco@$TRINCO_VERSION" "${sarif_args[@]}" > "$TRINCO_SARIF" || true
+        fi
+        if [ -n "$TRINCO_LOCKFILE" ]; then
+          verify_args=(verify "$TRINCO_CONFIG" --lock "$TRINCO_LOCKFILE")
+          if [ -n "$TRINCO_SNAPSHOT" ]; then verify_args+=(--snapshot "$TRINCO_SNAPSHOT"); fi
+          npx --yes "trinco@$TRINCO_VERSION" "${verify_args[@]}"
+        fi
+branding:
+  icon: "lock"
+  color: "green"

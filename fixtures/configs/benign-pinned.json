@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/files-mcp@1.2.3",
+        "/home/user/project"
+      ],
+      "env": {
+        "API_KEY": "${FILES_API_KEY}"
+      }
+    }
+  }
+}

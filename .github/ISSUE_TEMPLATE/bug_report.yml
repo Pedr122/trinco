@@ -1,0 +1,20 @@
+name: Bug report
+description: Something Trinco did wrong (false positive, false negative, crash)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command and output. Trinco output is already secret-redacted; redact anything else sensitive.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Minimal config / snapshot that reproduces it
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Trinco and Node versions

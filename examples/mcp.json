@@ -1,0 +1,1 @@
+{"mcpServers":{"files":{"args":["-y","@example/files-mcp@1.2.3","/home/user/project"],"command":"npx","env":{"FILES_API_KEY":"${FILES_API_KEY}"}},"remote-docs":{"headers":{"Authorization":"Bearer ${DOCS_TOKEN}"},"url":"https://mcp.example.com/mcp"}}}
